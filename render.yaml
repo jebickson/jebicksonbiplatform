@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: jebickson-bi-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DEMO_ENABLED
+        value: "true"
+      - key: MAX_UPLOAD_MB
+        value: "4"
